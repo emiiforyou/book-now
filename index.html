@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#073449">
+    <title>Araya Haven</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h2 class="logo">ARAYA <span>ARAYA</span></h2>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#location">Location</a>
+        <a href="#about">About</a>
+        <a href="#packages">Packages</a>
+        <a href="#reservation">Reservation</a>
+        <a href="#records">My Bookings</a>
+        <a href="#help">Help</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="account-btn" id="accountButton">Login</button>
+        <button class="menu-btn" id="menuButton">☰</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="small-title">YOUR DREAM PARADISE</p>
+            <h1>Your Escape,<br>Your Haven.</h1>
+            <p>Enjoy a relaxing private swimming pool experience with family and friends.</p>
+            <a href="#packages" class="button">Explore Packages</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+        <p class="small-title">WELCOME TO ARAYA HAVEN</p>
+        <h2>A Place to Relax and Enjoy</h2>
+        <p>
+            Araya Haven is a private swimming pool getaway
+            where family and friends can relax, celebrate,
+            and create unforgettable memories.
+        </p>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="location section" id="location">
+        <div class="section-heading">
+            <p class="small-title">FIND YOUR WAY TO US</p>
+            <h2>Visit Araya Haven</h2>
+            <p>Find us in Plaridel, Bulacan and enjoy your private getaway.</p>
+        </div>
+
+        <div class="location-container">
+            <div class="location-info">
+                <h3>Araya Haven Private Resort</h3>
+                <p><strong>Address:</strong></p>
+                <p>Barangay Poblacion, Plaridel, Bulacan, Philippines</p>
+                <p><strong>Opening Hours:</strong></p>
+                <p>Daily: 24 Hours</p>
+                <p><strong>Contact:</strong></p>
+                <p>0912-345-6789</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Plaridel+Bulacan"
+                   target="_blank" rel="noopener" class="button">
+                    Get Directions
+                </a>
+            </div>
+
+            <div class="map">
+                <iframe
+                    src="https://maps.google.com/maps?q=Plaridel%2C%20Bulacan&t=&z=14&output=embed"
+                    width="100%" height="350"
+                    style="border:0;"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="packages section" id="packages">
+        <div class="section-heading">
+            <p class="small-title">CHOOSE YOUR EXPERIENCE</p>
+            <h2>Our Pool Packages</h2>
+            <p>Choose the perfect swimming experience for your group.</p>
+        </div>
+
+        <div class="package-container" id="packageContainer"></div>
+
+        <p class="note">Prices are sample demonstration rates.</p>
+    </section>
+
+    <!-- RESERVATION -->
+    <section class="reservation section" id="reservation">
+        <div class="section-heading">
+            <p class="small-title">BOOK YOUR STAY</p>
+            <h2>Make a Reservation</h2>
+            <p>Complete your details and customize your private getaway.</p>
+        </div>
+
+        <form id="bookingForm">
+
+            <input type="hidden" id="editingId">
+
+            <h3 class="form-subtitle">01. Personal Information</h3>
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" minlength="2"
+                   maxlength="100" placeholder="Enter your full name" required>
+
+            <label for="contact">Contact Number</label>
+            <input type="tel" id="contact" pattern="[0-9]{11}"
+                   maxlength="11" placeholder="09XXXXXXXXX"
+                   oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+                   required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" maxlength="150"
+                   placeholder="Enter your email" required>
+
+            <h3 class="form-subtitle">02. Pool Reservation</h3>
+
+            <label for="poolPackage">Choose a Pool Package</label>
+            <select id="poolPackage" required>
+                <option value="">Select a package</option>
+            </select>
+
+            <label for="date">Reservation Date</label>
+            <input type="date" id="date" required>
+
+            <label for="guests">Number of Guests</label>
+            <input type="number" id="guests" min="1" max="100"
+                   value="1" required>
+
+            <h3 class="form-subtitle">03. Additional Services</h3>
+
+            <div class="service-option">
+                <div>
+                    <strong>Fresh Pool Water Change</strong>
+                    <p>Request fresh water for your swimming experience.</p>
+                    <small>Additional ₱1,500</small>
+                </div>
+                <label class="check-label">
+                    <input type="checkbox" id="waterChange">
+                    Add
+                </label>
+            </div>
+
+            <div class="service-option">
+                <div>
+                    <strong>Live Band Rental</strong>
+                    <p>Enjoy live music with your family and friends.</p>
+                    <small>Additional ₱5,000</small>
+                </div>
+                <label class="check-label">
+                    <input type="checkbox" id="bandRental">
+                    Add
+                </label>
+            </div>
+
+            <h3 class="form-subtitle">04. Hotel Accommodation</h3>
+
+            <label for="hotelType">Choose Your Hotel Stay</label>
+            <select id="hotelType">
+                <option value="none">No Hotel Accommodation</option>
+                <option value="morning">Morning Stay - ₱2,500</option>
+                <option value="overnight">Overnight Stay - ₱3,500</option>
+                <option value="oneday">One-Day Stay - ₱5,000</option>
+            </select>
+
+            <p class="note">
+                Hotel accommodation is subject to room availability.
+            </p>
+
+            <h3 class="form-subtitle">05. Location and Requests</h3>
+
+            <label for="customerLocation">Your Location / Address</label>
+            <input type="text" id="customerLocation"
+                   placeholder="Enter your complete address">
+
+            <button type="button" class="map-button" id="mapButton">
+                📍 Open Location in Google Maps
+            </button>
+
+            <label for="requests">Special Requests</label>
+            <textarea id="requests" rows="4" maxlength="500"
+                      placeholder="Write your special requests here..."></textarea>
+
+            <div class="price-box">
+                <div>
+                    <p>Pool Package</p>
+                    <strong id="poolPrice">₱0</strong>
+                </div>
+                <div>
+                    <p>Water Change</p>
+                    <strong id="waterPrice">₱0</strong>
+                </div>
+                <div>
+                    <p>Live Band</p>
+                    <strong id="bandPrice">₱0</strong>
+                </div>
+                <div>
+                    <p>Hotel Stay</p>
+                    <strong id="hotelPrice">₱0</strong>
+                </div>
+                <div class="total-line">
+                    <span>Estimated Total</span>
+                    <strong id="price">₱0</strong>
+                </div>
+            </div>
+
+            <button type="submit" class="button submit-button" id="submitButton">
+                Confirm Reservation
+            </button>
+
+            <button type="button" class="button cancel-edit"
+                    id="clearEditButton" hidden>
+                Stop Editing
+            </button>
+
+            <div id="result" aria-live="polite" hidden></div>
+
+            <p class="note">
+                Please log in before submitting your reservation.
+            </p>
+        </form>
+    </section>
+
+    <!-- MY BOOKINGS -->
+    <section class="records section" id="records">
+        <div class="section-heading">
+            <p class="small-title">YOUR RESERVATIONS</p>
+            <h2>My Bookings</h2>
+            <p>Find your reservation using your reference number and email.</p>
+        </div>
+
+        <form id="myBookingForm" class="lookup-form">
+            <label for="myReference">Booking Reference Number</label>
+            <input type="text" id="myReference"
+                   placeholder="Example: AH-20261201-1234" required>
+
+            <label for="myEmail">Email Address</label>
+            <input type="email" id="myEmail"
+                   placeholder="Enter your booking email" required>
+
+            <button type="submit" class="button submit-button">
+                Find My Booking
+            </button>
+
+            <div id="myBookingResult" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <!-- HELP -->
+    <section class="help section" id="help">
+        <p class="small-title">NEED HELP?</p>
+        <h2>How to Make a Reservation</h2>
+        <ol>
+            <li>Create an account or log in.</li>
+            <li>Choose your preferred pool package.</li>
+            <li>Enter your personal information.</li>
+            <li>Select your reservation date and number of guests.</li>
+            <li>Choose optional services and hotel accommodation.</li>
+            <li>Review your estimated total price.</li>
+            <li>Submit and wait for admin confirmation.</li>
+            <li>Check your booking using My Bookings.</li>
+        </ol>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section class="admin-section" id="adminPage" hidden>
+        <div class="admin-container">
+
+            <div class="admin-header">
+                <div>
+                    <p class="small-title"> ARAYA HAVEN MANAGEMENT</p>
+                    <h2 id="adminHeading">Admin Dashboard</h2>
+                </div>
+                <button class="small-button danger" id="logoutAdmin">
+                    Logout
+                </button>
+            </div>
+
+            <div class="admin-nav">
+                <button class="side-link active" data-tab="overview">Overview</button>
+                <button class="side-link" data-tab="orders">Reservations</button>
+                <button class="side-link" data-tab="products">Packages</button>
+                <button class="side-link" data-tab="customers">Customers</button>
+                <button class="side-link" data-tab="reports">Sales Report</button>
+            </div>
+
+            <!-- OVERVIEW -->
+            <div class="admin-tab" id="overview">
+                <div class="admin-summary">
+                    <div class="admin-box">
+                        <p>Total Reservations</p>
+                        <h3 id="totalOrders">0</h3>
+                    </div>
+                    <div class="admin-box">
+                        <p>Registered Customers</p>
+                        <h3 id="totalCustomers">0</h3>
+                    </div>
+                    <div class="admin-box">
+                        <p>Pending Reservations</p>
+                        <h3 id="pendingOrders">0</h3>
+                    </div>
+                    <div class="admin-box">
+                        <p>Total Revenue</p>
+                        <h3 id="totalRevenue">₱0</h3>
+                    </div>
+                </div>
+
+                <h3>Recent Reservations</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrders"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ORDERS -->
+            <div class="admin-tab" id="orders" hidden>
+                <h3>Manage Reservations</h3>
+                <input type="search" id="adminSearch"
+                       placeholder="Search customer or reference...">
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Customer</th>
+                                <th>Package</th>
+                                <th>Date</th>
+                                <th>Services</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PRODUCTS -->
+            <div class="admin-tab" id="products" hidden>
+                <h3>Manage Pool Packages</h3>
+
+                <form id="productForm" class="admin-form">
+                    <label for="productName">Package Name</label>
+                    <input type="text" id="productName" required>
+
+                    <label for="productPrice">Package Price</label>
+                    <input type="number" id="productPrice" min="1" required>
+
+                    <button type="submit" class="button">Add Package</button>
+                </form>
+
+                <div id="adminProducts"></div>
+            </div>
+
+            <!-- CUSTOMERS -->
+            <div class="admin-tab" id="customers" hidden>
+                <h3>Registered Customers</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Registration Date</th>
+                                <th>Bookings</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- REPORTS -->
+            <div class="admin-tab" id="reports" hidden>
+                <h3>Sales and Revenue Report</h3>
+
+                <div class="admin-summary">
+                    <div class="admin-box">
+                        <p>Confirmed Orders</p>
+                        <h3 id="reportOrders">0</h3>
+                    </div>
+                    <div class="admin-box">
+                        <p>Pending Orders</p>
+                        <h3 id="reportPending">0</h3>
+                    </div>
+                    <div class="admin-box">
+                        <p>Pool Sales</p>
+                        <h3 id="poolSales">₱0</h3>
+                    </div>
+                    <div class="admin-box">
+                        <p>Additional Services</p>
+                        <h3 id="serviceSales">₱0</h3>
+                    </div>
+                    <div class="admin-box">
+                        <p>Hotel Sales</p>
+                        <h3 id="hotelSales">₱0</h3>
+                    </div>
+                    <div class="admin-box">
+                        <p>Total Revenue</p>
+                        <h3 id="finalSales">₱0</h3>
+                    </div>
+                </div>
+
+                <button class="button" id="printReport">Print Sales Report</button>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- ACCOUNT MODAL -->
+<div class="modal" id="accountModal">
+    <div class="modal-content">
+        <button class="close-modal" id="closeAccount">×</button>
+        <p class="small-title">WELCOME TO ARAYA HAVEN</p>
+        <h2 id="authTitle">Customer Login</h2>
+        <p id="authDescription">Log in to manage your reservations.</p>
+
+        <form id="authForm">
+            <div id="registerFields" hidden>
+                <label for="registerName">Full Name</label>
+                <input type="text" id="registerName">
+            </div>
+
+            <label for="authEmail">Email Address</label>
+            <input type="email" id="authEmail" required>
+
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" minlength="6" required>
+
+            <button type="submit" class="button submit-button" id="authSubmit">
+                Login
+            </button>
+        </form>
+
+        <p class="switch-auth">
+            <span id="switchText">Don't have an account?</span>
+            <button type="button" id="switchAuth">Register</button>
+        </p>
+        <button class="logout-customer" id="logoutCustomer" hidden>
+            Logout
+        </button>
+    </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal" id="adminModal">
+    <div class="modal-content">
+        <button class="close-modal" id="closeAdmin">×</button>
+        <p class="small-title">AUTHORIZED ACCESS ONLY</p>
+        <h2>Admin Login</h2>
+
+        <form id="adminLoginForm">
+            <label for="adminUsername">Username</label>
+            <input type="text" id="adminUsername" required>
+
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" required>
+
+            <button type="submit" class="button submit-button">Login to Dashboard</button>
+            <p id="loginMessage"></p>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <h2 class="logo"><span>HAVEN</span></h2>
+    <p>Your private escape awaits.</p>
+    <p class="copyright">© 2026 Araya Haven. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
